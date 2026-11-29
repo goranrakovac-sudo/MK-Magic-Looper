@@ -1,0 +1,32 @@
+{
+  "name": "mk-magic-looper",
+  "version": "1.0.0",
+  "description": "MK Magic Looper - loop slicer and sampler exporter",
+  "author": "MK",
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.mk.magiclooper",
+    "productName": "MK Magic Looper",
+    "files": ["src/**/*", "package.json"],
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [{ "target": "dmg", "arch": ["universal"] }]
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
