@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MK Magic Looper</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src blob:">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div><span class="logo">MK Magic Looper</span><span id="info" class="dim">No loop loaded</span></div>
+<button class="gold" id="imp">Import Loop</button><input type="file" id="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.aif,.aiff" hidden></header>
+<main><div class="wf" id="wfw"><canvas id="cv"></canvas><div id="drop">Drag &amp; drop a loop here or click Import Loop</div></div>
+<div class="bar"><button id="play">▶ Play</button><button id="stop">■ Stop</button>
+<label><input type="checkbox" id="loop" checked> Loop</label><label><input type="checkbox" id="snap" checked> Snap to zero-crossing</label>
+<span id="time" class="gl">0:00.00 / 0:00.00</span>
+<span class="dim right">Space = play/stop · Click waveform = add marker · Drag marker = move · Right-click marker = remove</span></div>
+<div class="panels">
+<section><h3>Tempo &amp; Length</h3><div class="row"><label>BPM <input id="bpm" type="number" step="0.01" value="120"></label>
+<button id="det">Detect</button><button id="half">÷2</button><button id="dbl">×2</button></div>
+<div class="row"><label>Bars <input id="bars" type="number" step="0.25" value="1"></label><label>Beats / bar <input id="bpb" type="number" value="4"></label></div>
+<p id="len" class="dim"></p></section>
+<section><h3>Slice</h3><div class="row"><label>Mode <select id="mode"><option value="manual">Manual</option><option value="auto">Auto (grid)</option><option value="transient">Transient</option></select></label>
+<button id="clr">Clear slices</button></div>
+<div class="row" id="optAuto" hidden><label>Grid <select id="grid"><option value="4">1/4</option><option value="8" selected>1/8</option><option value="16">1/16</option><option value="32">1/32</option></select></label></div>
+<div class="row" id="optTr" hidden><label>Sensitivity <input type="range" id="sens" min="1" max="100" value="50"></label></div>
+<p id="sinfo" class="dim">Click on the waveform to add markers.</p></section>
+<section><h3>Export</h3><div class="row"><label>Format <select id="fmt"><option value="wav">WAV</option><option value="sf2">SF2</option><option value="sfz">SFZ</option></select></label>
+<label>Content <select id="cnt"><option value="slices">Slices</option><option value="whole">Whole loop</option></select></label></div>
+<div class="row"><label>Name <input id="name" value="loop"></label></div>
+<div class="row"><label>First key <input id="key0" type="number" min="0" max="120" value="36"></label><span id="kn" class="dim">C2</span><button class="gold" id="exp">Export</button></div>
+<p id="msg" class="dim"></p></section></div><div id="chips"></div></main>
+<script src="app.js"></script></body></html>
